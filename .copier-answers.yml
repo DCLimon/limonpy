@@ -1,0 +1,18 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.1.1
+_src_path: gh:DCLimon/pytmpl
+author_email: dclimon@gmail.com
+author_name: David Limon, MD
+ci: true
+description: Python coding rudiments reused across projects.
+dist_name: limonpy
+docs: false
+gpu: false
+jupyter: false
+kind: repo
+layout: single
+module_name: limonpy
+mplstyle: false
+pytest: true
+python_floor: '3.14'
+versioning: vcs
