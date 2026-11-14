@@ -1,0 +1,49 @@
+[project]
+name = "limonpy"
+dynamic = ["version"]
+description = "Python coding rudiments reused across projects."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "David Limon, MD", email = "dclimon@gmail.com" },
+]
+requires-python = ">=3.14"
+classifiers = [
+    # PyPI rejects any upload carrying this classifier. Remove it (and
+    # replace LICENSE/license) only when deliberately going public.
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+# Used before the first matching tag exists (or outside a Git checkout).
+fallback-version = "0.0.0"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/limonpy"]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest",
+    "pytest-xdist",
+]
+
+[tool.uv]
+# `uv sync` is exact: groups not listed here are removed on a plain sync.
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# importlib mode: no tests/__init__.py needed; duplicate test file names
+# across workspace members don't collide.
+addopts = ["--import-mode=importlib", "-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
